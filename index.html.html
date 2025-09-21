@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tea Bliss - Your Tea Shop</title>
+  <style>
+    /* General Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      line-height: 1.6;
+      color: #333;
+      background-color: #fffaf3;
+    }
+
+    /* Header */
+    header {
+      background: #3c6e47;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      font-size: 1.8rem;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .cart {
+      background: #f4d35e;
+      color: #3c6e47;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    /* Hamburger Button */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: white;
+      margin: 4px 0;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1510626176961-4b57d4fbad03?auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero a {
+      background: #f4d35e;
+      color: #3c6e47;
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .hero a:hover {
+      background: #e8c547;
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #3c6e47;
+    }
+
+    /* Menu */
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .menu-item {
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .menu-item h3 {
+      margin: 1rem 0 0.5rem;
+      color: #3c6e47;
+    }
+    .price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2e5236;
+      margin: 0.5rem 0;
+    }
+    .menu-item button {
+      background: #3c6e47;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .menu-item button:hover {
+      background: #2e5236;
+    }
+
+    /* About */
+    .about {
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    /* Contact */
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+    }
+    .contact input, .contact textarea {
+      margin: 0.5rem 0;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .contact button {
+      background: #3c6e47;
+      color: white;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact button:hover {
+      background: #2e5236;
+    }
+
+    /* Footer */
+    footer {
+      background: #3c6e47;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #3c6e47;
+        flex-direction: column;
+        width: 200px;
+        display: none;
+        padding: 1rem;
+      }
+      nav.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tea Bliss</h1>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <div class="cart" id="cart">Cart (0)</div>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2>Welcome to Tea Bliss</h2>
+    <p>Refreshing blends, crafted with love</p>
+    <a href="#menu">Explore Menu</a>
+  </section>
+
+  <section id="menu">
+    <h2>Our Tea Menu</h2>
+    <div class="menu-items">
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1617196039897-90ab5f5fbf9f?auto=format&fit=crop&w=800&q=80" alt="Green Tea">
+        <h3>Green Tea</h3>
+        <p>Fresh and healthy green tea full of antioxidants.</p>
+        <p class="price">₹120</p>
+        <button onclick="addToCart('Green Tea', 120)">Add to Cart</button>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1601901987833-45c71f7f7db0?auto=format&fit=crop&w=800&q=80" alt="Black Tea">
+        <h3>Black Tea</h3>
+        <p>Strong, bold, and energizing – the perfect start.</p>
+        <p class="price">₹150</p>
+        <button onclick="addToCart('Black Tea', 150)">Add to Cart</button>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1523906630133-f6934a1ab2b9?auto=format&fit=crop&w=800&q=80" alt="Herbal Tea">
+        <h3>Herbal Tea</h3>
+        <p>A soothing blend of herbs and natural flavors.</p>
+        <p class="price">₹100</p>
+        <button onclick="addToCart('Herbal Tea', 100)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <div class="about">
+      <p>At Tea Bliss, we believe tea is more than just a drink – it’s a ritual, a comfort, and a connection. Our mission is to serve the finest blends sourced from around the world while keeping the warmth of tradition alive.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Tea Bliss. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Toggle Menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav');
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Cart functionality
+    let cartCount = 0;
+    const cartElement = document.getElementById('cart');
+
+    function addToCart(item, price) {
+      cartCount++;
+      cartElement.textContent = `Cart (${cartCount})`;
+      alert(`${item} added to cart! Price: ₹${price}`);
+    }
+  </script>
+</body>
+</html>
